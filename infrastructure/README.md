@@ -6,7 +6,7 @@ This folder contains a [Terraform](https://terraform.io) project that you could 
 
 You must provide an access token for Linode. Create a new access token with `read/write` permissions for:
 
-- LKE
+- `Kubernetes`
 
 Set the access token as environment variable:
 
