@@ -46,6 +46,18 @@ spin kube scaffold --from $prime_numbers_oci_artifact | kubectl apply -f -
 
 Install the Gateway API CRDs and a compliant controller on the LKE cluster. You can find detailed installation instructions at [https://gateway-api.sigs.k8s.io/guides/getting-started/#installing-a-gateway-controller](https://gateway-api.sigs.k8s.io/guides/getting-started/#installing-a-gateway-controller).
 
+As part of the companion blog post, we used [NGINX Gateway Fabric](https://docs.nginx.com/nginx-gateway-fabric/). To install Gateway API CRDs and NGINX Gateway Fabric use the following commands:
+
+```bash
+# Install Gateway API CRDs
+kubectl kustomize "https://github.com/nginx/nginx-gateway-fabric/config/crd/gateway-api/standard?ref=v2.3.0" | kubectl apply -f -
+
+# Install NGINX Gateway Fabric using helm
+helm install ngf oci://ghcr.io/nginx/charts/nginx-gateway-fabric --create-namespace -n nginx-gateway
+```
+
+You have to update the `spec.gatewayClassName` property in [`./kubernetes/gateway.yaml`](./kubernetes/gateway.yaml), if you want to use a Gateway API controller other than NGINX Gateway Fabric.
+
 ## Deploying Kubernetes Manifests
 
 The [kubernetes](./kubernetes/) folder contains necessary manifests that you must deploy to your LKE cluster to expose both Spin applications using path-based routing. Use `kubectl` for deploying the `Gateway` and both `HTTPRoute` resources:
